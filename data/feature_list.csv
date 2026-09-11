@@ -1,0 +1,129 @@
+feature,definition,included
+transaction_amount_usd,The amount of the transaction converted to USD,false
+log_transaction_amount_usd,The logarithm of the transaction amount to reduce skewness,true
+
+transaction_z_score,"The z-score of the transaction's log-amount versus the source account's EWMA-weighted log-amount history; gated below VARIANCE_FLOOR and clipped to [-Z_SCORE_CLIP, Z_SCORE_CLIP]",true
+
+cross_bank,A feature that indicates whether a transaction happens across banks,true
+
+transaction_count_1h_src,The number of transactions a user has made in the past 1 hour,true
+transaction_count_1h_trg,The number of transactions a target user has made in the past 1 hour,true
+transaction_count_3h_src,The number of transactions a user has made in the past 3 hours,true
+transaction_count_3h_trg,The number of transactions a target user has made in the past 3 hours,true
+transaction_count_6h_src,The number of transactions a user has made in the past 6 hours,true
+transaction_count_6h_trg,The number of transactions a target user has made in the past 6 hours,true
+transaction_count_12h_src,The number of transactions a user has made in the past 12 hours,true
+transaction_count_12h_trg,The number of transactions a target user has made in the past 12 hours,true
+transaction_count_24h_src,The number of transactions a user has made in the past 24 hours,true
+transaction_count_24h_trg,The number of transactions a target user has made in the past 24 hours,true
+
+transaction_count_src,The total number of transactions a user has made (EWMA),true
+transaction_count_trg,The total number of transactions a target user has made (EWMA),true
+
+sent_log_transaction_sum_src_1h,The sum of transaction amounts sent for a given user in the past 1 hour,true
+received_log_transaction_sum_src_1h,The sum of transaction amounts received for a given user in the past 1 hour,true
+sent_log_transaction_sum_trg_1h,The sum of transaction amounts sent for a given target user in the past 1 hour,true
+received_log_transaction_sum_trg_1h,The sum of transaction amounts received for a given target user in the past 1 hour,true
+
+sent_log_transaction_sum_src_3h,The sum of transaction amounts sent for a given user in the past 3 hours,true
+received_log_transaction_sum_src_3h,The sum of transaction amounts received for a given user in the past 3 hours,true
+sent_log_transaction_sum_trg_3h,The sum of transaction amounts sent for a given target user in the past 3 hours,true
+received_log_transaction_sum_trg_3h,The sum of transaction amounts received for a given target user in the past 3 hours,true
+
+sent_log_transaction_sum_src_6h,The sum of transaction amounts sent for a given user in the past 6 hours,true
+received_log_transaction_sum_src_6h,The sum of transaction amounts received for a given user in the past 6 hours,true
+sent_log_transaction_sum_trg_6h,The sum of transaction amounts sent for a given target user in the past 6 hours,true
+received_log_transaction_sum_trg_6h,The sum of transaction amounts received for a given target user in the past 6 hours,true
+
+sent_log_transaction_sum_src_12h,The sum of transaction amounts sent for a given user in the past 12 hours,true
+received_log_transaction_sum_src_12h,The sum of transaction amounts received for a given user in the past 12 hours,true
+sent_log_transaction_sum_trg_12h,The sum of transaction amounts sent for a given target user in the past 12 hours,true
+received_log_transaction_sum_trg_12h,The sum of transaction amounts received for a given target user in the past 12 hours,true
+
+sent_log_transaction_sum_src_24h,The sum of transaction amounts sent for a given user in the past 24 hours,true
+received_log_transaction_sum_src_24h,The sum of transaction amounts received for a given user in the past 24 hours,true
+sent_log_transaction_sum_trg_24h,The sum of transaction amounts sent for a given target user in the past 24 hours,true
+received_log_transaction_sum_trg_24h,The sum of transaction amounts received for a given target user in the past 24 hours,true
+
+sent_log_transaction_amount_sum_src,The sum of transaction amounts sent for a given user (EWMA),true
+sent_log_transaction_amount_usd_mean_src,The mean of the logarithm of transaction amounts sent for a given user (EWMA),true
+sent_log_transaction_amount_usd_variance_src,The variance of the logarithm of transaction amounts sent for a given user (EWMA),true
+sent_log_transaction_amount_usd_kurtosis_src,"The kurtosis of the logarithm of transaction amounts sent for a given user (Welford / Pébay weighted streaming central moment, EWMA-decayed); NULL when effective W < MIN_EWMA_WEIGHT_FOR_HIGHER_MOMENTS or variance < VARIANCE_FLOOR; clipped to [-MOMENT_CLIP, MOMENT_CLIP]",true
+sent_log_transaction_amount_usd_skewness_src,"The skewness of the logarithm of transaction amounts sent for a given user (Welford / Pébay weighted streaming central moment, EWMA-decayed); NULL when effective W < MIN_EWMA_WEIGHT_FOR_HIGHER_MOMENTS or variance < VARIANCE_FLOOR; clipped to [-MOMENT_CLIP, MOMENT_CLIP]",true
+
+received_log_transaction_amount_sum_src,The sum of transaction amounts received for a given user (EWMA),true
+received_log_transaction_amount_usd_mean_src,The mean of the logarithm of transaction amounts received for a given user (EWMA),true
+received_log_transaction_amount_usd_variance_src,The variance of the logarithm of transaction amounts received for a given user (EWMA),true
+received_log_transaction_amount_usd_kurtosis_src,"The kurtosis of the logarithm of transaction amounts received for a given user (Welford / Pébay weighted streaming central moment, EWMA-decayed); NULL when effective W < MIN_EWMA_WEIGHT_FOR_HIGHER_MOMENTS or variance < VARIANCE_FLOOR; clipped to [-MOMENT_CLIP, MOMENT_CLIP]",true
+received_log_transaction_amount_usd_skewness_src,"The skewness of the logarithm of transaction amounts received for a given user (Welford / Pébay weighted streaming central moment, EWMA-decayed); NULL when effective W < MIN_EWMA_WEIGHT_FOR_HIGHER_MOMENTS or variance < VARIANCE_FLOOR; clipped to [-MOMENT_CLIP, MOMENT_CLIP]",true
+
+sent_log_transaction_amount_sum_trg,The sum of transaction amounts sent for a given target user (EWMA),true
+sent_log_transaction_amount_usd_mean_trg,The mean of the logarithm of transaction amounts sent for a given target user (EWMA),true
+sent_log_transaction_amount_usd_variance_trg,The variance of the logarithm of transaction amounts sent for a given target user (EWMA),true
+sent_log_transaction_amount_usd_kurtosis_trg,"The kurtosis of the logarithm of transaction amounts sent for a given target user (Welford / Pébay weighted streaming central moment, EWMA-decayed); NULL when effective W < MIN_EWMA_WEIGHT_FOR_HIGHER_MOMENTS or variance < VARIANCE_FLOOR; clipped to [-MOMENT_CLIP, MOMENT_CLIP]",true
+sent_log_transaction_amount_usd_skewness_trg,"The skewness of the logarithm of transaction amounts sent for a given target user (Welford / Pébay weighted streaming central moment, EWMA-decayed); NULL when effective W < MIN_EWMA_WEIGHT_FOR_HIGHER_MOMENTS or variance < VARIANCE_FLOOR; clipped to [-MOMENT_CLIP, MOMENT_CLIP]",true
+
+received_log_transaction_amount_sum_trg,The sum of transaction amounts received for a given target user (EWMA),true
+received_log_transaction_amount_usd_mean_trg,The mean of the logarithm of transaction amounts received for a given target user (EWMA),true
+received_log_transaction_amount_usd_variance_trg,The variance of the logarithm of transaction amounts received for a given target user (EWMA),true
+received_log_transaction_amount_usd_kurtosis_trg,"The kurtosis of the logarithm of transaction amounts received for a given target user (Welford / Pébay weighted streaming central moment, EWMA-decayed); NULL when effective W < MIN_EWMA_WEIGHT_FOR_HIGHER_MOMENTS or variance < VARIANCE_FLOOR; clipped to [-MOMENT_CLIP, MOMENT_CLIP]",true
+received_log_transaction_amount_usd_skewness_trg,"The skewness of the logarithm of transaction amounts received for a given target user (Welford / Pébay weighted streaming central moment, EWMA-decayed); NULL when effective W < MIN_EWMA_WEIGHT_FOR_HIGHER_MOMENTS or variance < VARIANCE_FLOOR; clipped to [-MOMENT_CLIP, MOMENT_CLIP]",true
+
+transaction_hour_of_day,"The (local) hour of the day when the transaction occurred (0-23)",true
+transaction_time_of_day,"The (local) time of day when the transaction occurred (e.g. morning: 6-12, afternoon: 12-18, evening: 18-24, night: 24-6)",true
+transaction_day_of_week,"The day of the week when the transaction occurred (e.g., Monday, Tuesday)",true
+transaction_month,"The month when the transaction occurred (e.g., January, February)",true
+
+transaction_unique_merchant_count_src,"The decayed (EWMA) running count of distinct counterparties the user has transacted with. Real-valued, not an integer: each new counterparty contributes +1 and the count decays exponentially (half-life EWMA_HALF_LIFE_DAYS) between observations.",true
+transaction_unique_merchant_count_trg,"The decayed (EWMA) running count of distinct counterparties the target user has transacted with. Real-valued for the same reason as the _src variant.",true
+
+time_since_last_transaction_src,"Seconds since the source account last participated (sent or received) in any transaction. NULL when the account has no prior activity.",true
+time_since_last_transaction_trg,"Seconds since the target account last participated (sent or received) in any transaction. NULL when the account has no prior activity.",true
+
+is_just_below_threshold,"Whether transaction_amount_usd lies in [JUST_BELOW_BAND * T, T) for any T in JUST_BELOW_THRESHOLDS_USD = (1000, 2000, 3000, 5000, 10000)",true
+is_round_number,"Whether amount_paid % 100 = 0 in the original currency (catches structuring at round denominations regardless of FX rate)",true
+is_self_transfer,"Whether the source and target accounts belong to the same entity (compared via accounts.entity_id)",true
+is_cross_entity_type,"Whether the transaction is between different entity types (e.g., individual to business)",false
+is_cross_currency,"Whether the transaction's payment_currency != receiving_currency",true
+is_new_connection,"Whether this is the first observed transaction between the source and target accounts (undirected; checked against the source's seen-counterparty set BEFORE updating it)",true
+
+entity_type_src,"The type of entity (e.g., individual, business) for a user",false
+entity_type_trg,"The type of entity (e.g., individual, business) for a target user",false
+
+-- GRAPH FEATURES ---
+
+# All graph features below are derived from a row-stochastic transition matrix W
+# computed per snapshot date. Edge weights are SUM(GREATEST(log_transaction_amount_usd, 0))
+# aggregated per directed (u, v) over the lookback window, then row-normalized so each
+# row v is a probability distribution over k=1 destinations. W^k entries are therefore
+# k-step random-walk probabilities in [0, 1]. See graph_features.md for the full spec.
+
+pagerank_src_1d,"PageRank of the source account on the row-stochastic graph from the past 1 day. Power iteration with α=0.85 and explicit dangling-node redistribution. Range typically ~ 1 / n_active.",true
+pagerank_trg_1d,PageRank of the target account on the row-stochastic graph from the past 1 day,true
+pagerank_src_3d,PageRank of the source account on the row-stochastic graph from the past 3 days,true
+pagerank_trg_3d,PageRank of the target account on the row-stochastic graph from the past 3 days,true
+pagerank_src_7d,PageRank of the source account on the row-stochastic graph from the past 7 days,true
+pagerank_trg_7d,PageRank of the target account on the row-stochastic graph from the past 7 days,true
+pagerank_src,"PageRank of the source account on the EWMA-decayed row-stochastic graph (half-life EWMA_HALF_LIFE_DAYS, 30-day lookback)",true
+pagerank_trg,PageRank of the target account on the EWMA-decayed row-stochastic graph,true
+
+# Walk-based features family: k = 2, 3, 4, 5; lookback windows = 1d and 3d; W is row-stochastic.
+
+in_degree_k_src,"Column sum of W^k at the source account: total k-step random-walk probability mass arriving from any starting node (= expected number of walkers ending at the source after k steps). Range [0, n_active].",true
+in_degree_k_trg,"Column sum of W^k at the target account; same interpretation as in_degree_k_src.",true
+out_degree_k_src,"Number of distinct accounts reachable from the source in k steps with above-threshold probability (= nnz of the source's row in W^k). Row SUM is ~1 by row-stochastic construction so we use the nnz (reach breadth) instead. Range [0, n_active].",true
+out_degree_k_trg,"Number of distinct accounts reachable from the target in k steps; same interpretation as out_degree_k_src.",true
+cycles_k_src,"Diagonal entry W^k[v,v] for the source: probability of returning to itself in exactly k random-walk steps. Computed only for k = 3, 4, 5. Range [0, 1].",true
+cycles_k_trg,"Diagonal entry W^k[v,v] for the target: probability of returning to itself in exactly k random-walk steps. Computed only for k = 3, 4, 5. Range [0, 1].",true
+max_k_src,"Largest single k-step transition probability from the source to any one destination. Range [0, 1].",true
+max_k_trg,"Largest single k-step transition probability from the target to any one destination. Range [0, 1].",true
+mean_k_src,"Mean of nonzero entries in the source's row of W^k: average per-target k-step probability over reachable accounts. Range (0, 1] (≈ 1 / out_degree_k modulo thresholding loss).",true
+mean_k_trg,"Mean of nonzero entries in the target's row of W^k: average per-target k-step probability over reachable accounts. Range (0, 1].",true
+Wk_uv,"W^k[u,v] for the transaction's specific (source u, target v) pair: probability a k-step walker starting at the source reaches the target. Range [0, 1].",true
+Wk_vu,"W^k[v,u]: probability a k-step walker reaches the source from the target (reverse direction). Range [0, 1].",true
+recip_k,"min(W^k[u,v], W^k[v,u]); symmetric k-step interaction strength between the source and target. Range [0, 1].",true
+asym_k,"|W^k[u,v] - W^k[v,u]|; absolute directional imbalance of k-step flow between the source and target. Range [0, 1].",true
+shared_neighbors_in_src,"Count of accounts u such that S_out[v,u] > 0 where S_out = W·W^T and v = source: number of accounts that share at least one common target with the source (proxy for shared-disbursement structures). Range [0, n_active].",true
+shared_neighbors_in_trg,"Count of accounts that share at least one common target with the target. Same construction as shared_neighbors_in_src. Range [0, n_active].",true
+shared_neighbors_out_src,"Count of accounts u such that S_in[v,u] > 0 where S_in = W^T·W and v = source: number of accounts that share at least one common funder with the source (proxy for shared-funding structures). Range [0, n_active].",true
+shared_neighbors_out_trg,"Count of accounts that share at least one common funder with the target. Same construction as shared_neighbors_out_src. Range [0, n_active].",true

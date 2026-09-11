@@ -1,0 +1,8 @@
+.venv/
+logs/
+__pycache__/
+
+# Datasets and generated outputs are too large for GitHub (individual files >100 MB).
+# Keep only the small feature-selection config that the code reads.
+data/*
+!data/feature_list.csv

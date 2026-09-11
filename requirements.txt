@@ -1,0 +1,13 @@
+cleanlab>=2.6,<3
+imbalanced-learn
+matplotlib
+numba
+numpy
+openpyxl
+optuna
+pandas
+psycopg
+pyarrow
+scikit-learn
+scipy
+xgboost
