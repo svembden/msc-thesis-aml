@@ -1,41 +1,44 @@
-## Code
-Run full feature pipeline:
-python -m utility.calculate_features
+# MSc Thesis: Label-Noise-Robust Anti-Money-Laundering Detection
 
-## Table samples
+Benchmark of label-noise-robust training methods for AML detection (XGBoost-based), on two datasets,
+IBM AML **HI-Small** and **Elliptic**, under synthetic label corruption (NCAR, NAR1, NNAR-NN, NNAR-P).
 
-SELECT * FROM public.accounts
-ORDER BY account_number ASC LIMIT 100
+## Structure
 
-"account_number"	"bank_id"	"bank_name"	"entity_id"
-"100428660"	"70"	"Oasis Thrift"	"800B93710"
-"1004286A8"	"70"	"Oasis Thrift"	"800CD3AC0"
+| Path | Contents |
+|---|---|
+| `main/` | Benchmark: `orchestrator.py` (run a method over all noise scenarios), `methods/` (implementations), `sensitivity.py` + `*_discrepancy`/`*_dirty_val`/... (sensitivity harnesses), `analysis/` (tables and figures) |
+| `utility/` | DB import, feature engineering, label corruption, dataset registry |
+| `sql/` | Helper queries |
+| `paper/`, `presentation/` | Final thesis and presentation (PDF) |
+| `method papers/` | Reference papers for the implemented methods |
+| `data/` | **Not in the repo** (too large); only `feature_list.csv` is tracked |
 
---
+## Setup
 
-SELECT * FROM public.entities
-ORDER BY entity_id ASC LIMIT 100
+```bash
+python -m venv .venv && .venv\Scripts\activate    # Windows
+pip install -r requirements.txt
+```
 
-"entity_id"	"entity_name"
-"8000488C0"	"Partnership #37"
-"800048940"	"Sole Proprietorship #33"
+- PostgreSQL on `localhost:5432`; connection settings are in `utility/__init__.py`.
+- Put the raw data in `data/raw/hi_small/` (`HI-Small_Trans.csv`, `HI-Small_accounts.csv`) and
+  `data/raw/elliptic/` (`txs_features.csv`, `txs_classes.csv`, `txs_edgelist.csv`).
 
---
+## Run
 
-SELECT * FROM public.transactions
-ORDER BY transaction_id ASC LIMIT 100
+All entrypoints take `--data {hi_small,elliptic}` (default `hi_small`).
 
-"transaction_id"	"transaction_timestamp"	"from_bank_id"	"from_account_number"	"to_bank_id"	"to_account_number"	"amount_received"	"receiving_currency"	"amount_paid"	"payment_currency"	"payment_format"	"is_laundering"
-1	"2022-09-01 00:20:00"	"010"	"8000EBD30"	"010"	"8000EBD30"	3697.34	"US Dollar"	3697.34	"US Dollar"	"Reinvestment"	false
-2	"2022-09-01 00:20:00"	"03208"	"8000F4580"	"001"	"8000F5340"	0.01	"US Dollar"	0.01	"US Dollar"	"Cheque"	false
+```bash
+python -m utility.import_into_db                    # load HI-Small into Postgres (Elliptic: utility.elliptic.import_into_db)
+python -m utility.calculate_features                # HI-Small feature pipeline
+python -m utility.label_corruption --data hi_small  # create noisy-label scenarios
+python -m main.orchestrator --method xgb            # train/evaluate one method on all scenarios
+python -m main.sensitivity --data elliptic          # all sensitivity harnesses
+python -m main.analysis.aggregate                   # tidy results CSVs
+python -m main.analysis.figures                     # figures -> paper/Figures/
+```
 
-## Specs
-16GB RAM Laptop with AMD RYZEN 5 4800 Series
+See the docstring of `main/orchestrator.py` for the list of methods (`--method ...`).
 
-## Exchange rates
-EXCHANGE_RATES = {
-    "US Dollar": 1.0, "Euro": 0.8534, "Yuan": 6.6976, "Yen": 105.4, "Rupee": 73.444, "Ruble": 77.804, 
-    "UK Pound": 0.7742, "Canadian Dollar": 1.3193, "Australian Dollar": 1.4128, "Mexican Peso": 21.1431, 
-    "Brazil Real": 5.6465, "Swiss Franc": 0.9150, "Shekel": 3.3770, "Saudi Riyal": 3.7511, "Bitcoin": 0.0000841611 
-}
-
+Developed on a 16 GB RAM laptop (AMD Ryzen 5 4800).
